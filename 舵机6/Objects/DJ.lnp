@@ -1,0 +1,5 @@
+".\Objects\main.obj",
+".\Objects\run.obj",
+".\Objects\tool.obj" 
+TO ".\Objects\DJ" 
+PRINT(".\Listings\DJ.m51") RAMSIZE(256) 

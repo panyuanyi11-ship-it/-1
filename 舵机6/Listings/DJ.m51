@@ -1,0 +1,690 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    06/02/2025  13:38:50  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+D:\SOFTWARE\KEIL_V5\C51\BIN\BL51.EXE .\Objects\main.obj, .\Objects\run.obj, .\Objects\tool.obj TO .\Objects\DJ PRINT (.\
+>> Listings\DJ.m51) RAMSIZE (256)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\main.obj (MAIN)
+  .\Objects\run.obj (RUN)
+  .\Objects\tool.obj (TOOL)
+  D:\SOFTWARE\KEIL_V5\C51\LIB\C51S.LIB (?C_STARTUP)
+  D:\SOFTWARE\KEIL_V5\C51\LIB\C51S.LIB (?C?IMUL)
+  D:\SOFTWARE\KEIL_V5\C51\LIB\C51S.LIB (?C?SIDIV)
+  D:\SOFTWARE\KEIL_V5\C51\LIB\C51S.LIB (?C_INIT)
+  D:\SOFTWARE\KEIL_V5\C51\LIB\C51S.LIB (?C?UIDIV)
+
+
+LINK MAP OF MODULE:  .\Objects\DJ (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0014H     UNIT         ?DT?_SPEED?TOOL
+            DATA    001CH     0002H     UNIT         ?DT?_DELAY1MS?TOOL
+            DATA    001EH     0002H     UNIT         _DATA_GROUP_
+            BIT     0020H.0   0000H.1   UNIT         ?BI?_SPEED?TOOL
+                    0020H.1   0000H.7                *** GAP ***
+            DATA    0021H     000AH     UNIT         ?DT?MAIN
+            DATA    002BH     0008H     UNIT         ?DT?_FEET_ON?RUN
+            DATA    0033H     0008H     UNIT         ?DT?TOOL
+            IDATA   003BH     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     0008H                  *** GAP ***
+            CODE    000BH     0003H     ABSOLUTE     
+            CODE    000EH     0112H     UNIT         ?PR?_SPEED?TOOL
+            CODE    0120H     009DH     UNIT         ?C?LIB_CODE
+            CODE    01BDH     008CH     UNIT         ?C_C51STARTUP
+            CODE    0249H     005BH     UNIT         ?PR?_FEET_ON?RUN
+            CODE    02A4H     0057H     UNIT         ?PR?_PMW_DEGREE?TOOL
+            CODE    02FBH     0047H     UNIT         ?PR?TIMER0?MAIN
+            CODE    0342H     003EH     UNIT         ?PR?_PMW_DEGREE?MAIN
+            CODE    0380H     003CH     UNIT         ?PR?_PD?MAIN
+            CODE    03BCH     003CH     UNIT         ?PR?_PD?TOOL
+            CODE    03F8H     0027H     UNIT         ?PR?_FIRST?MAIN
+            CODE    041FH     0027H     UNIT         ?PR?_SECOND?MAIN
+            CODE    0446H     0025H     UNIT         ?C_INITSEG
+            CODE    046BH     0019H     UNIT         ?PR?_DELAY1MS?MAIN
+            CODE    0484H     0019H     UNIT         ?PR?MAIN?MAIN
+            CODE    049DH     0019H     UNIT         ?PR?_DELAY1MS?TOOL
+            CODE    04B6H     0015H     UNIT         ?PR?TIMER0_INIT?MAIN
+            CODE    04CBH     0015H     UNIT         ?PR?_SEC?MAIN
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/02/2025  13:38:50  PAGE 2
+
+
+            CODE    04E0H     0015H     UNIT         ?PR?TIMER0_INIT?TOOL
+            CODE    04F5H     0011H     UNIT         ?PR?LEFTWALK?RUN
+            CODE    0506H     0011H     UNIT         ?PR?RIGHTWALK?RUN
+            CODE    0517H     0010H     UNIT         ?PR?_DEGREECOUNT?MAIN
+            CODE    0527H     0010H     UNIT         ?PR?_DEGREECOUNT?TOOL
+            CODE    0537H     000EH     UNIT         ?PR?PIN?MAIN
+            CODE    0545H     000EH     UNIT         ?PR?PIN?TOOL
+            CODE    0553H     000EH     UNIT         ?PR?_SEC?TOOL
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\DJ (MAIN)
+
+
+SEGMENT                          DATA_GROUP 
+  +--> CALLED SEGMENT          START    LENGTH
+----------------------------------------------
+?PR?TIMER0?MAIN                -----    -----
+  +--> ?PR?_PD?MAIN
+
+*** NEW ROOT ***************************************************
+
+?C_C51STARTUP                  -----    -----
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN                  -----    -----
+  +--> ?PR?TIMER0_INIT?MAIN
+  +--> ?PR?PIN?MAIN
+  +--> ?PR?_FIRST?MAIN
+  +--> ?PR?_SEC?MAIN
+  +--> ?PR?_SECOND?MAIN
+
+?PR?_FIRST?MAIN                -----    -----
+  +--> ?PR?_PMW_DEGREE?MAIN
+  +--> ?PR?_SEC?MAIN
+
+?PR?_PMW_DEGREE?MAIN           -----    -----
+  +--> ?PR?_DEGREECOUNT?MAIN
+
+?PR?_SEC?MAIN                  -----    -----
+  +--> ?PR?_PMW_DEGREE?MAIN
+  +--> ?PR?_DELAY1MS?MAIN
+
+?PR?_DELAY1MS?MAIN             001EH    0002H
+
+?PR?_SECOND?MAIN               -----    -----
+  +--> ?PR?_PMW_DEGREE?MAIN
+  +--> ?PR?_SEC?MAIN
+
+
+
+IGNORED SYMBOLS:
+   DJ1_DS
+   DJ2_DS
+   DJ3_DS
+   DJ4_DS
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/02/2025  13:38:50  PAGE 3
+
+
+   PIN
+   TIMER0_INIT
+   _DEGREECOUNT
+   _DELAY1MS
+   _PD
+   _PMW_DEGREE
+   _SEC
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\DJ (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0092H         PUBLIC        P1M0
+  C:041FH         PUBLIC        _second
+  D:0091H         PUBLIC        P1M1
+  D:0080H         PUBLIC        P0
+  D:00B2H         PUBLIC        P3M0
+  D:0090H         PUBLIC        P1
+  D:00B1H         PUBLIC        P3M1
+  D:00A0H         PUBLIC        P2
+  D:00CAH         PUBLIC        P5M0
+  D:00B0H         PUBLIC        P3
+  D:00C9H         PUBLIC        P5M1
+  D:00C0H         PUBLIC        P4
+  C:046BH         PUBLIC        _Delay1ms
+  D:00C8H         PUBLIC        P5
+  D:00E8H         PUBLIC        P6
+  B:00A8H.7       PUBLIC        EA
+  D:00F8H         PUBLIC        P7
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  C:051BH         PUBLIC        _degreecount
+  D:00D8H         PUBLIC        CCON
+  C:034AH         PUBLIC        _pmw_degree
+  C:0484H         PUBLIC        main
+  C:03F8H         PUBLIC        _first
+  C:04B6H         PUBLIC        Timer0_Init
+  D:0021H         PUBLIC        count
+  C:02FBH         PUBLIC        Timer0
+  D:0098H         PUBLIC        SCON
+  D:0089H         PUBLIC        TMOD
+  D:0088H         PUBLIC        TCON
+  C:04D6H         PUBLIC        _sec
+  B:0090H.0       PUBLIC        DJ1
+  B:0090H.1       PUBLIC        DJ2
+  B:0090H.6       PUBLIC        DJ3
+  D:00F0H         PUBLIC        B
+  D:008EH         PUBLIC        AUXR
+  B:0090H.7       PUBLIC        DJ4
+  D:00E0H         PUBLIC        ACC
+  C:0537H         PUBLIC        pin
+  B:00A8H.1       PUBLIC        ET0
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/02/2025  13:38:50  PAGE 4
+
+
+  B:0088H.5       PUBLIC        TF0
+  D:008CH         PUBLIC        TH0
+  D:008AH         PUBLIC        TL0
+  C:0380H         PUBLIC        _pd
+  B:0088H.4       PUBLIC        TR0
+  D:0023H         PUBLIC        DJ1_ds
+  D:0025H         PUBLIC        DJ2_ds
+  D:0027H         PUBLIC        DJ3_ds
+  D:0029H         PUBLIC        DJ4_ds
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          PIN
+  C:0537H         LINE#         15
+  C:0537H         LINE#         16
+  C:0537H         LINE#         17
+  C:053CH         LINE#         18
+  C:0540H         LINE#         19
+  C:0544H         LINE#         20
+  -------         ENDPROC       PIN
+  -------         PROC          _DELAY1MS
+  D:0006H         SYMBOL        ms
+  -------         DO            
+  D:001EH         SYMBOL        i
+  D:001FH         SYMBOL        j
+  -------         ENDDO         
+  C:046BH         LINE#         22
+  C:046BH         LINE#         23
+  C:046BH         LINE#         24
+  C:0475H         LINE#         25
+  C:0475H         LINE#         28
+  C:0478H         LINE#         29
+  C:047BH         LINE#         31
+  C:047BH         LINE#         32
+  C:047EH         LINE#         33
+  C:0481H         LINE#         34
+  C:0483H         LINE#         35
+  -------         ENDPROC       _DELAY1MS
+  -------         PROC          TIMER0_INIT
+  C:04B6H         LINE#         37
+  C:04B6H         LINE#         38
+  C:04B6H         LINE#         39
+  C:04B8H         LINE#         40
+  C:04BAH         LINE#         41
+  C:04BDH         LINE#         42
+  C:04C0H         LINE#         43
+  C:04C3H         LINE#         44
+  C:04C6H         LINE#         45
+  C:04C8H         LINE#         46
+  C:04CAH         LINE#         47
+  -------         ENDPROC       TIMER0_INIT
+  C:04D2H         SYMBOL        L?0038
+  -------         PROC          L?0037
+  -------         ENDPROC       L?0037
+  C:04D2H         SYMBOL        L?0038
+  -------         PROC          _SEC
+  D:0006H         SYMBOL        s
+  C:04D6H         LINE#         49
+  C:04D6H         LINE#         50
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/02/2025  13:38:50  PAGE 5
+
+
+  C:04D6H         LINE#         51
+  -------         ENDPROC       _SEC
+  C:0517H         SYMBOL        L?0040
+  -------         PROC          L?0039
+  -------         ENDPROC       L?0039
+  C:0517H         SYMBOL        L?0040
+  -------         PROC          _DEGREECOUNT
+  D:0006H         SYMBOL        ds
+  -------         DO            
+  D:0005H         SYMBOL        ds_temp
+  -------         ENDDO         
+  C:051BH         LINE#         54
+  C:051BH         LINE#         55
+  C:051BH         LINE#         56
+  C:051CH         LINE#         57
+  C:0525H         LINE#         59
+  C:0526H         LINE#         60
+  -------         ENDPROC       _DEGREECOUNT
+  -------         PROC          L?0036
+  -------         ENDPROC       L?0036
+  -------         PROC          _PMW_DEGREE
+  D:0006H         SYMBOL        No
+  D:0004H         SYMBOL        degree
+  C:034AH         LINE#         62
+  C:034AH         LINE#         63
+  C:034AH         LINE#         64
+  C:035CH         LINE#         65
+  C:035CH         LINE#         67
+  C:035CH         LINE#         68
+  C:0364H         LINE#         69
+  C:0365H         LINE#         70
+  C:0365H         LINE#         71
+  C:036DH         LINE#         72
+  C:036EH         LINE#         73
+  C:036EH         LINE#         74
+  C:0376H         LINE#         75
+  C:0377H         LINE#         77
+  C:0377H         LINE#         78
+  C:037FH         LINE#         79
+  C:037FH         LINE#         81
+  C:037FH         LINE#         82
+  -------         ENDPROC       _PMW_DEGREE
+  -------         PROC          _PD
+  D:0006H         SYMBOL        temp
+  C:0380H         LINE#         84
+  C:0380H         LINE#         85
+  C:0380H         LINE#         86
+  C:038FH         LINE#         87
+  C:039EH         LINE#         88
+  C:03ADH         LINE#         89
+  C:03BBH         LINE#         90
+  -------         ENDPROC       _PD
+  -------         PROC          _FIRST
+  D:0002H         SYMBOL        degree
+  C:03F8H         LINE#         179
+  C:03FAH         LINE#         180
+  C:03FAH         LINE#         181
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/02/2025  13:38:50  PAGE 6
+
+
+  C:03FFH         LINE#         182
+  C:0401H         LINE#         184
+  C:0404H         LINE#         186
+  C:040FH         LINE#         187
+  C:0418H         LINE#         189
+  -------         ENDPROC       _FIRST
+  -------         PROC          _SECOND
+  D:0002H         SYMBOL        degree
+  C:041FH         LINE#         192
+  C:0421H         LINE#         193
+  C:0421H         LINE#         194
+  C:0426H         LINE#         195
+  C:0428H         LINE#         197
+  C:042BH         LINE#         199
+  C:0436H         LINE#         200
+  C:043FH         LINE#         202
+  -------         ENDPROC       _SECOND
+  -------         PROC          MAIN
+  C:0484H         LINE#         205
+  C:0484H         LINE#         206
+  C:0484H         LINE#         207
+  C:0487H         LINE#         208
+  C:048AH         LINE#         209
+  C:048AH         LINE#         210
+  C:048AH         LINE#         211
+  C:0491H         LINE#         212
+  C:0494H         LINE#         213
+  C:049BH         LINE#         215
+  -------         ENDPROC       MAIN
+  -------         PROC          TIMER0
+  C:02FBH         LINE#         218
+  C:030EH         LINE#         220
+  C:0311H         LINE#         221
+  C:0314H         LINE#         223
+  C:031BH         LINE#         224
+  C:0323H         LINE#         225
+  C:0331H         LINE#         226
+  -------         ENDPROC       TIMER0
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        RUN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  D:00B0H         PUBLIC        P3
+  D:00C0H         PUBLIC        P4
+  D:00C8H         PUBLIC        P5
+  D:00E8H         PUBLIC        P6
+  D:00F8H         PUBLIC        P7
+  D:00A8H         PUBLIC        IE
+  D:00B8H         PUBLIC        IP
+  D:00D8H         PUBLIC        CCON
+  D:0098H         PUBLIC        SCON
+  D:0088H         PUBLIC        TCON
+  D:00F0H         PUBLIC        B
+  D:00E0H         PUBLIC        ACC
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/02/2025  13:38:50  PAGE 7
+
+
+  C:0506H         PUBLIC        rightwalk
+  C:04F5H         PUBLIC        leftwalk
+  C:0249H         PUBLIC        _feet_on
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          _FEET_ON
+  D:002BH         SYMBOL        side
+  D:002DH         SYMBOL        degree
+  D:002FH         SYMBOL        mode
+  D:0031H         SYMBOL        sd
+  C:0249H         LINE#         5
+  C:0255H         LINE#         6
+  C:0255H         LINE#         7
+  C:025DH         LINE#         8
+  C:027CH         LINE#         9
+  C:0284H         LINE#         10
+  C:02A3H         LINE#         11
+  -------         ENDPROC       _FEET_ON
+  -------         PROC          LEFTWALK
+  C:04F5H         LINE#         13
+  C:04F5H         LINE#         14
+  C:04F5H         LINE#         15
+  -------         ENDPROC       LEFTWALK
+  -------         PROC          RIGHTWALK
+  C:0506H         LINE#         19
+  C:0506H         LINE#         20
+  C:0506H         LINE#         21
+  -------         ENDPROC       RIGHTWALK
+  -------         ENDMOD        RUN
+
+  -------         MODULE        TOOL
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0092H         PUBLIC        P1M0
+  D:0091H         PUBLIC        P1M1
+  D:0080H         PUBLIC        P0
+  D:00B2H         PUBLIC        P3M0
+  D:0090H         PUBLIC        P1
+  D:00B1H         PUBLIC        P3M1
+  D:00A0H         PUBLIC        P2
+  D:00CAH         PUBLIC        P5M0
+  D:00B0H         PUBLIC        P3
+  D:00C9H         PUBLIC        P5M1
+  D:00C0H         PUBLIC        P4
+  C:049DH         PUBLIC        _Delay1ms
+  D:00C8H         PUBLIC        P5
+  D:00E8H         PUBLIC        P6
+  B:00A8H.7       PUBLIC        EA
+  D:00F8H         PUBLIC        P7
+  D:00A8H         PUBLIC        IE
+  C:000EH         PUBLIC        _speed
+  D:00B8H         PUBLIC        IP
+  C:052BH         PUBLIC        _degreecount
+  D:00D8H         PUBLIC        CCON
+  C:02C5H         PUBLIC        _pmw_degree
+  C:04E0H         PUBLIC        Timer0_Init
+  D:0098H         PUBLIC        SCON
+  D:0089H         PUBLIC        TMOD
+  D:0088H         PUBLIC        TCON
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/02/2025  13:38:50  PAGE 8
+
+
+  C:0557H         PUBLIC        _sec
+  B:0090H.0       PUBLIC        DJ1
+  B:0090H.1       PUBLIC        DJ2
+  B:0090H.6       PUBLIC        DJ3
+  D:00F0H         PUBLIC        B
+  D:008EH         PUBLIC        AUXR
+  B:0090H.7       PUBLIC        DJ4
+  D:00E0H         PUBLIC        ACC
+  C:0545H         PUBLIC        pin
+  B:00A8H.1       PUBLIC        ET0
+  B:0088H.5       PUBLIC        TF0
+  D:008CH         PUBLIC        TH0
+  D:008AH         PUBLIC        TL0
+  C:03BCH         PUBLIC        _pd
+  B:0088H.4       PUBLIC        TR0
+  D:0033H         PUBLIC        DJ1_ds
+  D:0035H         PUBLIC        DJ2_ds
+  D:0037H         PUBLIC        DJ3_ds
+  D:0039H         PUBLIC        DJ4_ds
+  D:00D0H         PUBLIC        PSW
+  -------         PROC          PIN
+  C:0545H         LINE#         11
+  C:0545H         LINE#         12
+  C:0545H         LINE#         13
+  C:054AH         LINE#         14
+  C:054EH         LINE#         15
+  C:0552H         LINE#         16
+  -------         ENDPROC       PIN
+  -------         PROC          _DELAY1MS
+  D:0006H         SYMBOL        ms
+  -------         DO            
+  D:001CH         SYMBOL        i
+  D:001DH         SYMBOL        j
+  -------         ENDDO         
+  C:049DH         LINE#         18
+  C:049DH         LINE#         19
+  C:049DH         LINE#         20
+  C:04A7H         LINE#         21
+  C:04A7H         LINE#         24
+  C:04AAH         LINE#         25
+  C:04ADH         LINE#         27
+  C:04ADH         LINE#         28
+  C:04B0H         LINE#         29
+  C:04B3H         LINE#         30
+  C:04B5H         LINE#         31
+  -------         ENDPROC       _DELAY1MS
+  -------         PROC          TIMER0_INIT
+  C:04E0H         LINE#         33
+  C:04E0H         LINE#         34
+  C:04E0H         LINE#         35
+  C:04E2H         LINE#         36
+  C:04E4H         LINE#         37
+  C:04E7H         LINE#         38
+  C:04EAH         LINE#         39
+  C:04EDH         LINE#         40
+  C:04F0H         LINE#         41
+  C:04F2H         LINE#         42
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/02/2025  13:38:50  PAGE 9
+
+
+  C:04F4H         LINE#         43
+  -------         ENDPROC       TIMER0_INIT
+  C:0553H         SYMBOL        L?0044
+  -------         PROC          L?0043
+  -------         ENDPROC       L?0043
+  C:0553H         SYMBOL        L?0044
+  -------         PROC          _SEC
+  D:0006H         SYMBOL        s
+  C:0557H         LINE#         45
+  C:0557H         LINE#         46
+  C:0557H         LINE#         47
+  -------         ENDPROC       _SEC
+  C:0527H         SYMBOL        L?0042
+  -------         PROC          L?0041
+  -------         ENDPROC       L?0041
+  C:0527H         SYMBOL        L?0042
+  -------         PROC          _DEGREECOUNT
+  D:0006H         SYMBOL        ds
+  -------         DO            
+  D:0005H         SYMBOL        ds_temp
+  -------         ENDDO         
+  C:052BH         LINE#         50
+  C:052BH         LINE#         51
+  C:052BH         LINE#         52
+  C:052CH         LINE#         53
+  C:0535H         LINE#         55
+  C:0536H         LINE#         56
+  -------         ENDPROC       _DEGREECOUNT
+  -------         PROC          L?0040
+  -------         ENDPROC       L?0040
+  -------         PROC          _PMW_DEGREE
+  D:0006H         SYMBOL        No
+  D:0004H         SYMBOL        degree
+  C:02C5H         LINE#         58
+  C:02C5H         LINE#         59
+  C:02C5H         LINE#         60
+  C:02D7H         LINE#         61
+  C:02D7H         LINE#         62
+  C:02D7H         LINE#         63
+  C:02DFH         LINE#         64
+  C:02E0H         LINE#         65
+  C:02E0H         LINE#         66
+  C:02E8H         LINE#         67
+  C:02E9H         LINE#         68
+  C:02E9H         LINE#         69
+  C:02F1H         LINE#         70
+  C:02F2H         LINE#         71
+  C:02F2H         LINE#         72
+  C:02FAH         LINE#         73
+  C:02FAH         LINE#         74
+  C:02FAH         LINE#         75
+  -------         ENDPROC       _PMW_DEGREE
+  -------         PROC          _PD
+  D:0006H         SYMBOL        temp
+  C:03BCH         LINE#         77
+  C:03BCH         LINE#         78
+  C:03BCH         LINE#         79
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/02/2025  13:38:50  PAGE 10
+
+
+  C:03CBH         LINE#         80
+  C:03DAH         LINE#         81
+  C:03E9H         LINE#         82
+  C:03F7H         LINE#         83
+  -------         ENDPROC       _PD
+  -------         PROC          _SPEED
+  D:0008H         SYMBOL        degree1
+  D:000AH         SYMBOL        degree2
+  D:000CH         SYMBOL        degree3
+  D:000EH         SYMBOL        degree4
+  D:0010H         SYMBOL        level
+  D:0012H         SYMBOL        mode
+  B:0020H.0       SYMBOL        re
+  -------         DO            
+  D:0002H         SYMBOL        i
+  D:0014H         SYMBOL        S1
+  D:0016H         SYMBOL        S2
+  D:0018H         SYMBOL        S3
+  D:001AH         SYMBOL        S4
+  -------         ENDDO         
+  C:000EH         LINE#         85
+  C:001AH         LINE#         86
+  C:001AH         LINE#         89
+  C:0025H         LINE#         90
+  C:0034H         LINE#         91
+  C:0043H         LINE#         92
+  C:0052H         LINE#         94
+  C:0068H         LINE#         95
+  C:0068H         LINE#         96
+  C:0068H         LINE#         97
+  C:006BH         LINE#         98
+  C:006BH         LINE#         99
+  C:0081H         LINE#         100
+  C:0097H         LINE#         101
+  C:00ADH         LINE#         102
+  C:00C3H         LINE#         103
+  C:00D1H         LINE#         104
+  C:00DCH         LINE#         106
+  C:00DFH         LINE#         108
+  C:00E2H         LINE#         109
+  C:00E2H         LINE#         112
+  C:00E2H         LINE#         113
+  C:00E2H         LINE#         114
+  C:00E2H         LINE#         115
+  C:00E5H         LINE#         118
+  C:00E5H         LINE#         119
+  C:00E5H         LINE#         120
+  C:00E7H         LINE#         122
+  C:00E7H         LINE#         123
+  C:00F2H         LINE#         124
+  C:00FDH         LINE#         125
+  C:0108H         LINE#         126
+  C:0113H         LINE#         127
+  C:0116H         LINE#         130
+  C:0119H         LINE#         131
+  C:0119H         LINE#         134
+  C:0119H         LINE#         135
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/02/2025  13:38:50  PAGE 11
+
+
+  C:0119H         LINE#         136
+  C:0119H         LINE#         137
+  C:011CH         LINE#         138
+  C:011FH         LINE#         140
+  C:011FH         LINE#         141
+  C:011FH         LINE#         143
+  C:011FH         LINE#         144
+  -------         ENDPROC       _SPEED
+  -------         ENDMOD        TOOL
+
+  -------         MODULE        ?C?IMUL
+  C:0120H         PUBLIC        ?C?IMUL
+  -------         ENDMOD        ?C?IMUL
+
+  -------         MODULE        ?C?SIDIV
+  C:0132H         PUBLIC        ?C?SIDIV
+  -------         ENDMOD        ?C?SIDIV
+
+  -------         MODULE        ?C?UIDIV
+  C:0168H         PUBLIC        ?C?UIDIV
+  -------         ENDMOD        ?C?UIDIV
+
+*** ERROR L104: MULTIPLE PUBLIC DEFINITIONS
+    SYMBOL:  DJ4_DS
+    MODULE:  .\Objects\tool.obj (TOOL)
+
+*** ERROR L104: MULTIPLE PUBLIC DEFINITIONS
+    SYMBOL:  DJ3_DS
+    MODULE:  .\Objects\tool.obj (TOOL)
+
+*** ERROR L104: MULTIPLE PUBLIC DEFINITIONS
+    SYMBOL:  DJ2_DS
+    MODULE:  .\Objects\tool.obj (TOOL)
+
+*** ERROR L104: MULTIPLE PUBLIC DEFINITIONS
+    SYMBOL:  DJ1_DS
+    MODULE:  .\Objects\tool.obj (TOOL)
+
+*** ERROR L104: MULTIPLE PUBLIC DEFINITIONS
+    SYMBOL:  _PD
+    MODULE:  .\Objects\tool.obj (TOOL)
+
+*** ERROR L104: MULTIPLE PUBLIC DEFINITIONS
+    SYMBOL:  _PMW_DEGREE
+    MODULE:  .\Objects\tool.obj (TOOL)
+
+*** ERROR L104: MULTIPLE PUBLIC DEFINITIONS
+    SYMBOL:  _DEGREECOUNT
+    MODULE:  .\Objects\tool.obj (TOOL)
+
+*** ERROR L104: MULTIPLE PUBLIC DEFINITIONS
+    SYMBOL:  _SEC
+    MODULE:  .\Objects\tool.obj (TOOL)
+
+*** ERROR L104: MULTIPLE PUBLIC DEFINITIONS
+    SYMBOL:  TIMER0_INIT
+    MODULE:  .\Objects\tool.obj (TOOL)
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  06/02/2025  13:38:50  PAGE 12
+
+
+
+*** ERROR L104: MULTIPLE PUBLIC DEFINITIONS
+    SYMBOL:  _DELAY1MS
+    MODULE:  .\Objects\tool.obj (TOOL)
+
+*** ERROR L104: MULTIPLE PUBLIC DEFINITIONS
+    SYMBOL:  PIN
+    MODULE:  .\Objects\tool.obj (TOOL)
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?LEFTWALK?RUN
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?RIGHTWALK?RUN
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?PIN?TOOL
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?TIMER0_INIT?TOOL
+
+*** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
+    SEGMENT: ?PR?_PD?TOOL
+
+Program Size: data=59.1 xdata=0 code=1369
+LINK/LOCATE RUN COMPLETE.  5 WARNING(S),  11 ERROR(S)
